@@ -1,6 +1,36 @@
+import axios  from "axios";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+
 function CreateProductForm() {
+  const navigate = useNavigate();
+  const [product, setProduct] = useState({
+    name: "",
+    price: "",
+    image: "",
+    description: "",
+  });
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    try {
+      await axios.post("http://localhost:4001/products", product);
+      setProduct({
+        name: "",
+        price: 0,
+        image: "",
+        description: "",
+      })
+      navigate("/");
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  
   return (
-    <form className="product-form">
+    <form className="product-form" onSubmit={handleSubmit}>
       <h1>Create Product Form</h1>
       <div className="input-container">
         <label>
@@ -10,7 +40,8 @@ function CreateProductForm() {
             name="name"
             type="text"
             placeholder="Enter name here"
-            onChange={() => {}}
+            value={product.name}
+            onChange={(e) => {setProduct({...product, name: e.target.value})}}
           />
         </label>
       </div>
@@ -22,7 +53,8 @@ function CreateProductForm() {
             name="image"
             type="text"
             placeholder="Enter image url here"
-            onChange={() => {}}
+            value={product.image}
+            onChange={(e) => {setProduct({...product, image: e.target.value})}}
           />
         </label>
       </div>
@@ -34,7 +66,8 @@ function CreateProductForm() {
             name="price"
             type="number"
             placeholder="Enter price here"
-            onChange={() => {}}
+            value={product.price}
+            onChange={(e) => {setProduct({...product, price: Number(e.target.value)})}}
           />
         </label>
       </div>
@@ -46,7 +79,8 @@ function CreateProductForm() {
             name="description"
             type="text"
             placeholder="Enter description here"
-            onChange={() => {}}
+            value={product.description}
+            onChange={(e) => {setProduct({...product, description: e.target.value})}}
             rows={4}
             cols={30}
           />
